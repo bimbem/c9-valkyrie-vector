@@ -2,6 +2,7 @@
 
 > **Cloud9 × JetBrains: Sky's The Limit Hackathon 2026 — Category 1 (VALORANT / Game Changers) + Best AI-Powered Workflow Story**  
 > **Live Edge App:** [`https://c9-valkyrie-vector.pinnaclefi-app.workers.dev`](https://c9-valkyrie-vector.pinnaclefi-app.workers.dev)  
+> **Demo Video (`0:54`, 1080p):** [`https://youtu.be/LDJnUP1Rk-g`](https://youtu.be/LDJnUP1Rk-g)  
 > **10-Slide Pitch Deck:** [`docs/Valkyrie-Vector-Pitch-Deck.pdf`](docs/Valkyrie-Vector-Pitch-Deck.pdf)  
 > **AI Workflow Story:** [`AI_SHOWCASE.md`](AI_SHOWCASE.md) · **License:** [MIT](LICENSE)
 

@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.dev.vars
+node_modules/
+dist/
+.wrangler/
+.DS_Store
+*.mp4
+*.wav
+*.aiff
+.idea/workspace.xml
+.idea/shelf/

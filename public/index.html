@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Valkyrie Vector — Cloud9 VALORANT &amp; GC Spatial Utility + Operator Profiler</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="val-badge" aria-hidden="true">VV</div>
+      <div>
+        <h1>Valkyrie Vector</h1>
+        <p class="subtitle">VALORANT &amp; Game Changers Spatial Utility Clustering + Operator Sightline Profiler</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <span id="grid-pill" class="pill pill-mint">Pro Snapshot Telemetry</span>
+
+      <label class="ctl">
+        <span>Opponent Roster</span>
+        <select id="sel-team"></select>
+      </label>
+
+      <label class="ctl">
+        <span>Map</span>
+        <select id="sel-map"></select>
+      </label>
+
+      <label class="ctl">
+        <span>Side</span>
+        <select id="sel-side">
+          <option value="ALL">ALL SIDES</option>
+          <option value="ATTACK">ATTACK</option>
+          <option value="DEFENSE">DEFENSE</option>
+        </select>
+      </label>
+
+      <label class="ctl">
+        <span>Utility</span>
+        <select id="sel-cat">
+          <option value="ALL">ALL UTILITY</option>
+          <option value="smoke">Smokes</option>
+          <option value="recon">Recon</option>
+          <option value="flash">Flashes</option>
+          <option value="molly">Mollies</option>
+          <option value="trap">Traps</option>
+        </select>
+      </label>
+
+      <button id="btn-csv" class="btn btn-mint" type="button">Export CSV Clusters</button>
+      <button id="btn-grid-modal" class="btn btn-ghost" type="button">GRID JSON</button>
+      <button id="btn-brief-modal" class="btn btn-sky" type="button">Coach Brief</button>
+    </div>
+  </header>
+
+  <section class="subbar">
+    <div class="layer-toggles">
+      <span class="lbl">Map Layers:</span>
+      <label class="chk"><input id="chk-kde" type="checkbox" checked /><span>KDE Density</span></label>
+      <label class="chk"><input id="chk-rays" type="checkbox" checked /><span>Aim Rays &amp; Clusters</span></label>
+      <label class="chk"><input id="chk-sniper" type="checkbox" checked /><span>Operator Sightlines</span></label>
+      <label class="chk"><input id="chk-denial" type="checkbox" checked /><span>Anti-Op Denial</span></label>
+    </div>
+
+    <div class="credits-slider-wrap">
+      <span class="lbl">Opp Next-Round Credits:</span>
+      <input id="rng-credits" type="range" min="1500" max="7500" step="100" value="5200" />
+      <strong id="credits-val" class="credits-val">5,200</strong>
+    </div>
+  </section>
+
+  <main class="studio-grid">
+    <!-- LEFT: Top-Down Spatial Map + Round Tempo Histogram -->
+    <section class="panel map-panel">
+      <div class="panel-head">
+        <div>
+          <h2 id="map-title">Ascent — Spatial Blueprint</h2>
+          <p id="map-sub" class="muted"></p>
+        </div>
+        <span id="latency-pill" class="pill pill-sky">0.0 ms</span>
+      </div>
+
+      <div class="map-stage">
+        <svg id="val-map-svg" viewBox="0 0 100 100" class="val-map-svg" role="img" aria-label="Top-Down VALORANT Map">
+          <defs>
+            <marker id="arrow-mint" markerWidth="4" markerHeight="4" refX="3" refY="2" orient="auto">
+              <path d="M0,0 L4,2 L0,4 Z" fill="#00f5d4" />
+            </marker>
+            <marker id="arrow-crimson" markerWidth="4" markerHeight="4" refX="3" refY="2" orient="auto">
+              <path d="M0,0 L4,2 L0,4 Z" fill="#ff4655" />
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="100" height="100" rx="4" fill="#080b11" stroke="#1e2536" stroke-width="0.9" />
+          <g id="layer-kde"></g>
+          <g id="layer-geo"></g>
+          <g id="layer-rays"></g>
+          <g id="layer-sniper"></g>
+          <g id="layer-denial"></g>
+        </svg>
+      </div>
+
+      <div id="inspector-callout" class="callout-bar">Hover or click any utility cluster or sniper sightline on the map to inspect coordinates &amp; elevation.</div>
+
+      <div class="tempo-card">
+        <div class="tempo-head">
+          <h3>Round-Tempo Utility Histogram</h3>
+          <span id="tempo-diag" class="tempo-diag"></span>
+        </div>
+        <div id="tempo-bars" class="tempo-bars"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Operator Profiler + Anti-Op Solver + Utility Clusters -->
+    <section class="inspector-col">
+      <div class="panel sniper-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Operator Tendency &amp; Anti-Op Solver</h2>
+            <p id="awper-sub" class="muted"></p>
+          </div>
+          <span id="op-threat-pill" class="pill pill-crimson">0% OP THREAT</span>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <span>Op Buy %</span>
+            <strong id="kpi-op-buy">0%</strong>
+          </div>
+          <div class="kpi-box">
+            <span>Opening Duel WR</span>
+            <strong id="kpi-duel-wr">0%</strong>
+          </div>
+          <div class="kpi-box">
+            <span>Re-Peek %</span>
+            <strong id="kpi-repeek">0%</strong>
+          </div>
+          <div class="kpi-box">
+            <span>Predicted Hold</span>
+            <strong id="kpi-hold" class="small-kpi">—</strong>
+          </div>
+        </div>
+
+        <div id="denial-box" class="denial-box"></div>
+
+        <div class="matrix-wrap">
+          <h3>Side × Economy Sniper Buy-Rate Matrix</h3>
+          <table class="eco-table">
+            <thead>
+              <tr><th>Eco Tier</th><th>Attack %</th><th>Defense %</th><th>Primary</th></tr>
+            </thead>
+            <tbody id="eco-matrix-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel clusters-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Recurring Utility Set-Play Clusters</h2>
+            <p id="cluster-sub" class="muted"></p>
+          </div>
+          <span class="pill pill-mint">r &le; 9.5u</span>
+        </div>
+
+        <div id="clusters-list" class="clusters-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="modal-grid" class="modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>GRID VALORANT SeriesState JSON Ingest</h3>
+        <button id="close-grid" class="btn btn-ghost" type="button">Close</button>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-load-sample" class="btn btn-sky" type="button">Load Sample GRID Match</button>
+      </div>
+      <pre id="grid-out" class="pre-box">Click "Load Sample GRID Match" to test live GRID normalization.</pre>
+    </div>
+  </dialog>
+
+  <dialog id="modal-brief" class="modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Cloud9 Coach Tactical Brief</h3>
+        <button id="close-brief" class="btn btn-ghost" type="button">Close</button>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-copy-brief" class="btn btn-mint" type="button">Copy Markdown</button>
+      </div>
+      <pre id="brief-out" class="pre-box"></pre>
+    </div>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

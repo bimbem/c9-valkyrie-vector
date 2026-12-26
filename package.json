@@ -1,0 +1,13 @@
+{
+  "name": "c9-valkyrie-vector",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloud9 x JetBrains Sky's The Limit (Cat 1 VAL/GC): Spatial Utility Clustering, Aim-Ray KDE Visualizer & Operator Sightline Profiler",
+  "scripts": {
+    "start": "node src/dev-server.ts",
+    "dev": "node src/dev-server.ts",
+    "test": "node --test test/*.test.ts",
+    "cf:dry-run": "wrangler deploy --dry-run --outdir dist --config wrangler.jsonc"
+  }
+}

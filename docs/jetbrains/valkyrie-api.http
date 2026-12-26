@@ -1,0 +1,34 @@
+### Valkyrie Vector — JetBrains WebStorm HTTP Client Suite
+@baseUrl = http://127.0.0.1:4220
+
+### 1. Health Check
+GET {{baseUrl}}/api/health
+Accept: application/json
+
+### 2. Bootstrap Maps & VCT/GC Teams
+GET {{baseUrl}}/api/bootstrap
+Accept: application/json
+
+### 3. Analyze Nova Sentinel (Game Changers) on Ascent
+POST {{baseUrl}}/api/analyze
+Content-Type: application/json
+
+{
+  "teamId": "nova-gc",
+  "mapId": "ascent",
+  "side": "ALL",
+  "category": "ALL",
+  "opponentCredits": 5200
+}
+
+### 4. Export Recurring Utility Clusters CSV (RFC-4180)
+GET {{baseUrl}}/api/export/clusters.csv?team=nova-gc&map=ascent&side=ALL
+Accept: text/csv
+
+### 5. Ingest Official GRID VALORANT SeriesState Payload
+POST {{baseUrl}}/api/grid/ingest
+Content-Type: application/json
+
+{
+  "mode": "sample"
+}

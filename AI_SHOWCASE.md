@@ -25,6 +25,35 @@ We built **Valkyrie Vector** as a zero-dependency TypeScript application running
 ---
 
 ## 3. Spotlight Moments: Prompts, Caught Bugs & Rejected Changes
-- **The Prompt That Worked:** Specifying exact mathematical invariants in [`.junie/AGENTS.md`](.junie/AGENTS.md) (`[0..100, 0..100]` map coordinates, greedy Euclidean clustering `r <= 9.5u`, economy tiers `Full >= 3900 / Half 2400..3899 / Force 1500..2399 / Eco < 1500`, and Node v24 type-stripping rules) before splitting `src/spatial-clusters.ts` and `src/operator-profiler.ts` across parallel **JetBrains Air** tracks.
-- **The Bug an Agent Caught:** `Test 9` in `test/valkyrie.test.ts` (`RFC-4180 CSV export sanitizes formula prefixes and returns valid CSV`) and `Test 5` (`Empty tempo histogram returns 0% across all buckets`) caught two silent edge cases before deploy: unescaped `=cmd|` / `+SUM(` strings in team/player CSV exports and `NaN` division when a team had zero utility events in a round bucket.
-- **The Change We Rejected & Why:** We rejected adding `npm` charting/heatmap packages (e.g. `d3` or `chart.js`) in favor of a zero-dependency 25×25 Gaussian KDE grid (`Test 6: KDE density grid normalizes to [0, 1] with peak 1`) rendered directly on HTML5 Canvas — keeping the entire Cloudflare Worker bundle at `43.86 KiB` with `< 1s` clean-clone judge boot (`node src/dev-server.ts`).
+- **The Prompt That Worked:** Specifying exact mathematical invariants in [`.junie/AGENTS.md`](.junie/AGENTS.md) before splitting `src/spatial-clusters.ts` and `src/operator-profiler.ts` across parallel **JetBrains Air** tracks:
+  ```markdown
+  # Excerpt from .junie/AGENTS.md (persistent repo contract)
+  1. Map Coordinate Space: All (x, y) across Ascent, Lotus, Haven normalized to [0, 100] x [0, 100].
+  2. Spatial Utility Clustering: Greedy Euclidean clustering with r <= 9.5u within (side, category).
+     Round-Tempo buckets (EARLY, MID, LATE, POST_PLANT) sum to 100% (or 0% when empty).
+     RFC-4180 CSV export must neutralize formula injection prefixes (=, +, -, @).
+  3. Economy Tiers: FULL >= 3900, HALF 2400..3899, FORCE 1500..2399, ECO < 1500.
+  ```
+- **The Bug an Agent Caught:** `Test 9` and `Test 5` in `test/valkyrie.test.ts` caught two silent edge cases before deploy: unescaped `=cmd|` / `+SUM(` strings in team/player CSV exports and `NaN` division when a team had zero utility events in a round bucket:
+  ```text
+  ✔ 3. Spatial clustering groups recurring utility within r <= 9.5u (5.27ms)
+  ✔ 5. Empty tempo histogram returns 0% across all buckets (0.15ms)
+  ✔ 6. KDE density grid normalizes to [0, 1] with peak 1 (1.72ms)
+  ✔ 9. RFC-4180 CSV export sanitizes formula prefixes and returns valid CSV (2.49ms)
+  ℹ tests 12 | pass 12 | fail 0 | duration_ms 226.74
+  ```
+- **The Change We Rejected & Why:** We rejected adding `npm` charting/heatmap packages (e.g. `d3` or `chart.js`) in favor of a zero-dependency 25×25 Gaussian KDE grid (`Test 6`) rendered directly on HTML5 Canvas — keeping the entire Cloudflare Worker bundle at `43.86 KiB` with `< 1s` clean-clone judge boot (`node src/dev-server.ts`).
+
+---
+
+## 4. Visual Build & Verification Walkthrough
+
+| Ascent 25×25 KDE & 3D Aim Rays | Credit-Driven Operator Sightlines |
+| :---: | :---: |
+| ![Ascent 25x25 KDE Heatmap & 3D Aim Rays](docs/screenshots/01-ascent-kde-utility-rays.png) | ![Credit-Driven Operator Sightlines & Anti-Op Denial](docs/screenshots/02-operator-sightlines-anti-op.png) |
+| **Track A + C (`src/spatial-clusters.ts`):** Zero-dependency 25×25 Gaussian KDE density heatmap and launch-to-landing aim-ray canvas. | **Track B (`src/operator-profiler.ts`):** Opponent credit slider predicts Operator/Outlaw/Marshal buys and prescribes 2-utility denial coordinates. |
+
+| Lotus GC Clusters & Tempo Histogram | RFC-4180 CSV Export & Coach Brief |
+| :---: | :---: |
+| ![Lotus Game Changers Utility Clusters & Round-Tempo Histogram](docs/screenshots/03-lotus-gc-clusters-tempo.png) | ![RFC-4180 CSV Cluster Export & Coach Brief](docs/screenshots/04-coach-brief-csv-export.png) |
+| **Track A:** Greedy `r <= 9.5u` setup clusters paired with `EARLY / MID / LATE / POST_PLANT` tempo distribution. | **Track A + WebStorm HTTP Client:** Formula-safe `/api/export/clusters.csv` and Markdown Coach Brief verified against `docs/jetbrains/valkyrie-api.http`. |

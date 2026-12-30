@@ -1,7 +1,8 @@
 # Best AI-Powered Workflow Story — Building Valkyrie Vector with JetBrains WebStorm, Air & Junie
 
 > **Hackathon:** Cloud9 × JetBrains: Sky's The Limit Hackathon 2026 (`Category 1 VAL/GC` + `Best AI-Powered Workflow Story` Bonus)  
-> **IDE & AI Tooling:** JetBrains WebStorm (`2026.3.2`) + JetBrains Air (`262.834.70` & `air-plugin`) + JetBrains Junie CLI (`26.12.2 / 4327.12`) + WebStorm HTTP Client
+> **IDE & AI Tooling:** JetBrains WebStorm (`2026.3.2`) + JetBrains Air (`262.834.70` & `air-plugin`) + JetBrains Junie CLI (`26.12.2 / 4327.12`) + WebStorm HTTP Client  
+> **60s AI Workflow Video (X):** https://x.com/ibamieh_jo/status/2138116263184318808
 
 ---
 
